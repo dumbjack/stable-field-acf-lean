@@ -1,0 +1,75 @@
+version: v0.4
+project:
+  name: Model-Theoretic Stability of Algebraically Closed Fields
+  description: Lean 4 formalization proving that every algebraically closed field
+    is model-theoretically stable in FirstOrder.Language.ring (StableFieldConjecture.isStableRing_of_isAlgClosed),
+    via Chevalley's theorem for constructible sets, Hilbert's Basis Theorem, infinite
+    Ramsey's theorem, and first-order compactness.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.LO
+  - math.AG
+  msc2020:
+  - 03C45
+  - 12L12
+  - 14A10
+sources:
+- title: 'Model Theory: An Introduction'
+  authors:
+  - David Marker
+  location: Graduate Texts in Mathematics, Vol. 217, Springer, New York, 2002, Example 4.1.14
+  type: book
+  relationship: formalizes
+  note: Proves that every algebraically closed field is model-theoretically stable in the language of rings (no partitioned formula exhibits Shelah's order property).
+- title: google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/StableFieldConjecture.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/afa871bc41c37d66121cea679f4e2c3553ac5e7a/FormalConjectures/Wikipedia/StableFieldConjecture.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): StableFieldConjecture.isStableRing_of_isAlgClosed.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/afa871bc41c37d66121cea679f4e2c3553ac5e7a/FormalConjectures/Wikipedia/StableFieldConjecture.lean
+  relationship: adapts
+  note: Adapted StableFieldConjecture.isStableRing_of_isAlgClosed from upstream commit
+    afa871bc41c37d66121cea679f4e2c3553ac5e7a.
+status:
+  scope: Lean 4 formalization by Gemini Neon of StableFieldConjecture.isStableRing_of_isAlgClosed
+    from google-deepmind/formal-conjectures (0 sorry in Solution.lean; Challenge.lean
+    intentionally retains the sorry placeholder for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria,
+    coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon
+    generated and refined the Lean formalization and assisted with verification under
+    human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: StableFieldConjecture
+  statements:
+  - name: isStableRing_of_isAlgClosed
+    status: exact
+    note: Exact match verified against FormalConjectures/Wikipedia/StableFieldConjecture.lean
+      at commit afa871bc41c37d66121cea679f4e2c3553ac5e7a.
